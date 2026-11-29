@@ -1,2 +1,0 @@
-# paradigimas
-paradigimas da linguagem
