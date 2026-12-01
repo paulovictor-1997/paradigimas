@@ -10,7 +10,7 @@ class Biblioteca:
         self.livros = []
         self.carregar_livros()
 
-    # Lê os livros gravados no arquivo (se ele existir)
+    
     def carregar_livros(self):
         if not os.path.exists(self.ARQUIVO):
             return
@@ -40,7 +40,7 @@ class Biblioteca:
         except OSError as e:
             print(f"Erro ao ler o arquivo de livros: {e}")
 
-    # Grava todos os livros no arquivo
+    
     def salvar_livros(self):
         linhas = []
         for livro in self.livros:
@@ -60,26 +60,25 @@ class Biblioteca:
         except OSError as e:
             print(f"Erro ao salvar o arquivo de livros: {e}")
 
-    # Evita que tabulações/quebras de linha digitadas quebrem o formato do arquivo
+    
     def _limpar(self, texto):
         return texto.replace("\t", " ").replace("\n", " ").replace("\r", " ")
 
-    # Verifica se já existe um livro com o mesmo ID
+    
     def id_ja_existe(self, id_livro):
         for livro in self.livros:
             if livro.id == id_livro:
                 return True
         return False
 
-    # Verifica se já existe um livro com o mesmo título e autor (ignorando maiúsculas/minúsculas)
+    
     def titulo_e_autor_ja_existem(self, titulo, autor):
         for livro in self.livros:
             if livro.titulo.lower() == titulo.lower() and livro.autor.lower() == autor.lower():
                 return True
         return False
 
-    # Verifica se já existe um livro com o mesmo título, autor, ano E versão.
-    # Livro sem versão informada é tratado como "1º" na comparação.
+    
     def livro_identico_ja_existe(self, titulo, autor, ano, versao):
         versao_nova = "1º" if versao is None else versao
         for livro in self.livros:
@@ -127,7 +126,7 @@ class Biblioteca:
         for livro in resultados:
             print(livro)
 
-    # Retorna os livros cujo título contém o termo (ignorando maiúsculas/minúsculas)
+    
     def filtrar_por_titulo(self, termo):
         resultados = []
         for livro in self.livros:
@@ -135,7 +134,7 @@ class Biblioteca:
                 resultados.append(livro)
         return resultados
 
-    # Retorna os livros cujo autor contém o termo (ignorando maiúsculas/minúsculas)
+    
     def filtrar_por_autor(self, termo):
         resultados = []
         for livro in self.livros:
@@ -143,7 +142,7 @@ class Biblioteca:
                 resultados.append(livro)
         return resultados
 
-    # Exclui um livro pelo ID
+    
     def excluir_livro(self, id_livro):
         for livro in self.livros:
             if livro.id == id_livro:
