@@ -51,7 +51,7 @@ public class Biblioteca {
         }
     }
 
-    // Grava todos os livros no arquivo
+    // Grava todos os livros no arquivo de texto
     private void salvarLivros() {
         List<String> linhas = new ArrayList<>();
         for (Livro livro : livros) {
@@ -69,7 +69,7 @@ public class Biblioteca {
         }
     }
 
-    // Evita que tabulações/quebras de linha digitadas quebrem o formato do arquivo
+    // Evita que tabulações e quebras de linha digitadas quebrem o formato do arquivo
     private String limpar(String texto) {
         return texto.replace("\t", " ").replace("\n", " ").replace("\r", " ");
     }
