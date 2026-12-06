@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// Define um limite máximo para o sistema
+// Define um limite mÃ¡ximo para o sistema
 #define max_livros 50
 
 // Estrutura de dados
@@ -9,14 +9,14 @@ struct Livro {
     int id;
     char titulo[50];
     char autor[50];
-    int emprestado; // 0 = Disponível, 1 = Emprestado
+    int emprestado;
 };
 
-// Variáveis globais
+// VariÃ¡veis globais
 struct Livro biblioteca[max_livros];
 int total_livros = 0;
 
-// Funções do sistema
+// FunÃ§Ãµes do sistema
 void cadastrar_livro() {
     if (total_livros >= max_livros) {
         printf("\nErro: A biblioteca esta cheia!\n");
@@ -24,8 +24,8 @@ void cadastrar_livro() {
     }
 
     struct Livro novo;
-    novo.id = total_livros + 1;  // Gera um ID automático (1, 2, 3...)
-    novo.emprestado = 0;        // Todo livro começa disponível
+    novo.id = total_livros + 1; 
+    novo.emprestado = 0;        
 
     printf("\n--- CADASTRAR LIVRO ---\n");
     printf("Digite o titulo (sem espacos ou use _): ");
@@ -71,12 +71,12 @@ void emprestar_livro() {
     for (i = 0; i < total_livros; i++) {
         if (biblioteca[i].id == id_busca) {
             if (biblioteca[i].emprestado == 0) {
-                biblioteca[i].emprestado = 1;  // Marca como emprestado
+                biblioteca[i].emprestado = 1; 
                 printf("Sucesso! Voce pegou o livro '%s'.\n", biblioteca[i].titulo);
             } else {
                 printf("Aviso: Esse livro ja esta emprestado!\n");
             }
-            return;  // Encerra a função pois já achou o livro
+            return;
         }
     }
 
@@ -92,7 +92,7 @@ void devolver_livro() {
     for (i = 0; i < total_livros; i++) {
         if (biblioteca[i].id == id_busca) {
             if (biblioteca[i].emprestado == 1) {
-                biblioteca[i].emprestado = 0;  // Marca como disponível novamente
+                biblioteca[i].emprestado = 0;
                 printf("Sucesso! O livro '%s' foi devolvido.\n", biblioteca[i].titulo);
             } else {
                 printf("Aviso: Esse livro ja estava na biblioteca.\n");
@@ -104,7 +104,7 @@ void devolver_livro() {
     printf("Erro: Livro com ID %d nao encontrado.\n", id_busca);
 }
 
-// Função principal (menu)
+// FunÃ§Ã£o principal (menu)
 int main() {
     int opcao = 0;
 
