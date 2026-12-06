@@ -24,7 +24,7 @@ class Biblioteca:
 
                     campos = linha.split(self.SEPARADOR)
                     if len(campos) < 5:
-                        continue  # linha inválida, ignora
+                        continue  
 
                     try:
                         id_livro = int(campos[0])
@@ -32,7 +32,6 @@ class Biblioteca:
                         versao = None if campos[4] == "" else campos[4]
                         self.livros.append(Livro(id_livro, campos[1], campos[2], ano, versao))
                     except ValueError:
-                        # linha com número inválido, ignora
                         pass
 
             if self.livros:
