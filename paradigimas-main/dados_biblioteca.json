@@ -1,0 +1,17 @@
+{
+  "livros": [
+    {
+      "codigo": 123,
+      "titulo": "Cauda_Longa",
+      "autor": "ChrisAnderson",
+      "emprestado_para": null
+    }
+  ],
+  "usuarios": [
+    {
+      "codigo": 123,
+      "nome": "Rafael",
+      "tipo": 1
+    }
+  ]
+}
